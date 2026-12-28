@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: civicconnect-gov-portal
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: local
+      - key: CIVIC_ADMIN_EMAIL
+        value: admin@civicconnect.demo
+      - key: CIVIC_ADMIN_PASSWORD
+        value: AdminGov@2026
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
